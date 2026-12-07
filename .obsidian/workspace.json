@@ -4,151 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "d3c1900dce7fdde6",
+        "id": "35879f00d27017fb",
         "type": "tabs",
         "children": [
           {
-            "id": "cffb382f9c610389",
+            "id": "141916822ee22aa6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "xzd/DataSetManager-中文清单.md",
+                "file": "问题/i6s缺陷监控/修复记录-2026-12-07-report-web.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "DataSetManager-中文清单"
-            }
-          },
-          {
-            "id": "23e36804af9c49b7",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "专业考题.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "专业考题"
-            }
-          },
-          {
-            "id": "e6060b8aab40a1f8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "xzd/2026-09-14-QC_Report_SimpleReportDesign-多语言缺失清单.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "2026-09-14-QC_Report_SimpleReportDesign-多语言缺失清单"
-            }
-          },
-          {
-            "id": "064ff62d2ef6b3c6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "报表多语言/QC_Report_DataSourceManagement.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "QC_Report_DataSourceManagement"
-            }
-          },
-          {
-            "id": "3099fd4989444650",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "报表多语言/QC_Report_DatasetManagement.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "QC_Report_DatasetManagement"
-            }
-          },
-          {
-            "id": "7d4bb58c7bfc9930",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "报表多语言/PrintSetV2.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "PrintSetV2"
-            }
-          },
-          {
-            "id": "dea11817cd652a5a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "报表多语言/QC_Report_SimpleReportDesign.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "QC_Report_SimpleReportDesign"
-            }
-          },
-          {
-            "id": "f93eb4b8cda2f3ea",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "工作清单/9.15.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "9.15"
-            }
-          },
-          {
-            "id": "f575f1ecab971b07",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "工作清单/1103.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "1103"
-            }
-          },
-          {
-            "id": "f610a02651e46de2",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "raw/NotePadQuestionBankFE-项目亮点.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "NotePadQuestionBankFE-项目亮点"
+              "title": "修复记录-2026-12-07-report-web"
             }
           }
-        ],
-        "currentTab": 9
+        ]
       }
     ],
     "direction": "vertical"
@@ -326,11 +199,22 @@
       "terminal:Open terminal": false
     }
   },
-  "active": "471971ee1dae6833",
+  "active": "141916822ee22aa6",
   "lastOpenFiles": [
+    "report-web/work-items/report-subscribe/spec.md",
+    "report-web/00-report-web索引.md",
+    "xzd/DataSetManager-中文清单.md",
+    "raw/NotePadQuestionBankFE-项目亮点.md",
+    "工作清单/1103.md",
+    "工作清单/9.15.md",
+    "报表多语言/QC_Report_SimpleReportDesign.md",
+    "报表多语言/PrintSetV2.md",
+    "报表多语言/QC_Report_DatasetManagement.md",
+    "报表多语言/QC_Report_DataSourceManagement.md",
+    "xzd/2026-09-14-QC_Report_SimpleReportDesign-多语言缺失清单.md",
+    "专业考题.md",
     "raw/GSD手册.md",
     "raw/google广告接入流程.md",
-    "工作清单/1103.md",
     "xzd/版本管理/report-web-打印按宽度自动适配需求澄清.md",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204958_13073.json",
     "xzd/版本管理/部署记录/DEPLOY-6_5_1-test_20261103-204958_13073.md",
@@ -344,7 +228,6 @@
     "xzd/版本管理/部署记录/清单/20261103-1725-6.3SP2-test-react-only-appflow-fallback.json",
     "xzd/版本管理/部署记录/20261103-1610-6.3SP2-test-react-only.md",
     "xzd/版本管理/部署记录/清单/20261103-1610-6.3SP2-test-react-only.json",
-    "工作清单/9.15.md",
     "xzd/版本管理/research/2026-10-09-新版报表计算选区与数值能力答复.md",
     "未命名.md",
     "xzd/版本管理/work-items/report-selection-range-api/issues/01-公开选区读取接口.md",
@@ -352,18 +235,8 @@
     "xzd/版本管理/work-items/report-selection-range-api/issues",
     "xzd/版本管理/work-items/report-selection-range-api",
     "需求/N-work/第一版.md",
-    "代码提交记录/ng-design/变更记录/REQ-20260923-002-report-design-api-executor.md",
-    "代码提交记录/ng-design/变更记录/REQ-20260923-001-report-design-current-value-load.md",
-    "需求/运维平台/未命名.md",
-    "xzd/版本管理/work-items/report-design-current-value-load/issues/01-当前设计快照与详情手动加载.md",
-    "xzd/版本管理/work-items/report-design-current-value-load/spec.md",
     "xzd/版本管理/work-items/report-design-current-value-load/issues",
     "xzd/版本管理/work-items/report-design-current-value-load",
-    "考试题目.md",
-    "需求/未命名.md",
-    "需求/报表需求.md",
-    "专业考题.md",
-    "xzd/版本管理/ng-design-ADR-0001-附件权限分类块透传.md",
     "Pasted image 20260701093053.png",
     "Pasted image 20260701093209.png",
     "未命名.canvas",
