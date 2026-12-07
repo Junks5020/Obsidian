@@ -372,7 +372,7 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6) + Antigravity Gemini 4 Hydrogen (
       conditions.reduce((_, cond) => evalSingle(getCellValue(cond), cond.filterValue, cond.operator), true);
     ```
 - **建议改动点**：
-  1. **改用组件库内置 `applyRowFilter` / `clearRowFilter`（替代宿主自研求值与循环 hideRow）**：`@newgrand/udp-report-table` 已新增行筛选命令式 API（`ng-design` 分支 `feat/udp-report-table-row-filter`，commit `02b5ef0b3`，基线 `origin/ljx-7.0`），内置「且（AND）」语义 `every` 短路求值、数值千分位归一化（非数值不退化为字典序）、批量显隐行与单次微任务合并重绘。**条件持久化仍由宿主负责**；升级新版 `@newgrand/udp-report-table` 后，`msgfiweb/frc` 仅需保留 `FrFilter/getList` 接口读取并将原求值与循环 `hideRow`/`showRow` 替换为如下调用（约 2~3 行）：
+  1. **改用组件库内置 `applyRowFilter` / `clearRowFilter`（替代宿主自研求值与循环 hideRow）**：`@newgrand/udp-report-table` 已新增行筛选命令式 API（`ng-design` 分支 `feat/udp-report-table-row-filter`，commit `253773a08（已 rebase 到含 b4e1f0b59 的本地 ljx-7.0）`，基线 `origin/ljx-7.0`），内置「且（AND）」语义 `every` 短路求值、数值千分位归一化（非数值不退化为字典序）、批量显隐行与单次微任务合并重绘。**条件持久化仍由宿主负责**；升级新版 `@newgrand/udp-report-table` 后，`msgfiweb/frc` 仅需保留 `FrFilter/getList` 接口读取并将原求值与循环 `hideRow`/`showRow` 替换为如下调用（约 2~3 行）：
      ```ts
      const { Data: list = [] } = await request('/msgfi/frc/FrFilter/getList', {
        method: 'POST',
