@@ -12,10 +12,10 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 > 本批 4 张缺陷单在监控巡检阶段按启发式规则初步推测归属 `report-web`（文件名沿用约定 `修复记录-2026-12-07-report-web.md`）。经 2026-12-07 在测试环境 `http://192.168.8.192:30072/` 实测复现与源码交叉核对，**4 张单的实际根因均不在 `report-web` 仓库代码内**：
 > - `B-261204-000080`：**根因在 `ng-design`（`packages/@newgrand/udp-report-table`）（置信高，已复现验证）**。
 > - `B-261204-000069`：**根因在 `ng-design`（`packages/@newgrand/udp-report-table`）（置信高，已复现验证）**。
-> - `B-261204-000068`：**根因在 `msgfiweb/frc` 宿主未订阅预览事件，且组件层 `ng-design`（`packages/@newgrand/udp-report-table`）无独立打印预览兜底（置信高，已复现验证）**。
-> - `B-261203-000078`：**问题一（筛选结果渲染很慢/不自动重绘）根因在 `ng-design`（`packages/@newgrand/udp-report-table`）（置信高，已复现验证）；问题二（结果不符）单条件在当前测试环境已修复，但发现 `msgfiweb/frc` 多条件筛选仍存在逻辑缺陷（置信高，已复现验证）**。
+> - `B-261204-000068`：**根因在 `msgfiweb/frc` 宿主未订阅预览事件（置信高，已复现验证）**——owner 已决定不在 `udp-report-table` 补兜底，单子直接转交 `msgfiweb/frc` 负责人。
+> - `B-261203-000078`：**问题一（筛选结果渲染很慢/不自动重绘）根因在 `ng-design`（`packages/@newgrand/udp-report-table`）（置信高，已复现验证）；问题二（结果不符）单条件在当前测试环境已修复，但发现 `msgfiweb/frc` 多条件筛选仍存在逻辑缺陷（置信高，已复现验证，仅记录归属 `msgfiweb/frc` 不修）**。
 >
-> 当前 `report-web` 工作树保持干净、未作无效提交，等待 owner 决定是否授权在 `ng-design` 新建子工作树修复组件层 3 项缺陷并在 `report-web` 侧以 `LOCAL_REPORT_TABLE=1` + hydrogen 回归验证。
+> 当前 `report-web` 与 `ng-design` 工作树均保持未改动，等待 owner 确认是否采纳 B 方案在 `ng-design` 新建子工作树修复 3 项组件层缺陷（`000080` / `000069` / `000078` 问题一）及目标基线分支。
 
 ## 总览表
 
@@ -23,8 +23,8 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 |---|---|---|---|---|---|
 | [[#B-261204-000080]] | 6.5.2报表设计，单元格条件属性设置，选择字体颜色时，无法点击 | 7.0 环境已复现（6.5.2-dev 源码无此问题） | 根因在 `ng-design`（`@newgrand/udp-report-table`）（置信高，已复现验证） | 待决策 | 待修复后回归 |
 | [[#B-261204-000069]] | 【7.0】集团报表表样，报表格式设计时设置强制分页后，右键取消时样式展示有问题 | 已复现 | 根因在 `ng-design`（`@newgrand/udp-report-table`）（置信高，已复现验证） | 待决策 | 待修复后回归 |
-| [[#B-261204-000068]] | 【7.0】集团报表表样，打印预览没有效果，未请求接口 | 已复现 | 根因在 `msgfiweb/frc` 宿主未订阅预览事件（置信高，已复现验证） | 待决策（需转交 `msgfiweb/frc` 或确认组件层方案） | 待修复后回归 |
-| [[#B-261203-000078]] | 【7.0】集团报表表样，使用工具-筛选进行数据过滤，筛选结果与实际筛选条件不符，且筛选结果渲染很慢 | 问题一已复现；问题二单条件已正常，另发现多条件逻辑缺陷 | 问题一根因在 `ng-design`（`@newgrand/udp-report-table`）；问题二根因在 `msgfiweb/frc`（置信高，已复现验证） | 待决策 | 待修复后回归 |
+| [[#B-261204-000068]] | 【7.0】集团报表表样，打印预览没有效果，未请求接口 | 已复现 | 根因在 `msgfiweb/frc` 宿主未订阅预览事件（置信高，已复现验证） | 转交 `msgfiweb/frc`（owner 决定，不在 `udp-report-table` 补兜底） | 转交 `msgfiweb/frc` 验收 |
+| [[#B-261203-000078]] | 【7.0】集团报表表样，使用工具-筛选进行数据过滤，筛选结果与实际筛选条件不符，且筛选结果渲染很慢 | 问题一已复现；问题二单条件已正常，另发现多条件逻辑缺陷 | 问题一根因在 `ng-design`（`@newgrand/udp-report-table`）；问题二根因在 `msgfiweb/frc`（置信高，已复现验证） | 问题一待决策（`ng-design`）；问题二仅记录归属 `msgfiweb/frc` 不修 | 问题一待修复后回归；问题二转交 `msgfiweb/frc` |
 
 ### 测试环境与会话说明
 
@@ -83,9 +83,19 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 - **分支 / Commit**：无（`report-web` 未改动）。
 - **回归验证**：待修复后在 `report-web` 使用 `LOCAL_REPORT_TABLE=1` + Antigravity `hydrogen` 模型驱动 `ego-browser` 回归。
 
-### 待人工确认项
+### 待人工确认项（修复方案草稿）
 
-- 确认在 `ng-design` 修复 `styleRender.tsx` 时，除补齐 `getPopupContainer={getUdpReportTablePopupContainer}` 外，是否一并修复 `color` / `bg` 选择「无填充」时出现 `#transparent` 的显示问题（对齐 `cellColorBtn` 与 `6.5.2-dev` 提交 `3fc57087`）。
+- **方案决策**：确认是否采纳 B 方案在 `ng-design` 新建子工作树修复，并指定基线分支（如 `origin/ljx-7.0` 或 `origin/master`）。
+- **改动文件**（`ng-design`）：
+  1. `packages/@newgrand/udp-report-table/src/design/TableDesign/components/cusToolbar/rightCellProperties/xtypes/CellLinkConditionProps/InteractionTable/styleRender.tsx`
+  2. 新增或补充单测：`packages/@newgrand/udp-report-table/tests/condition-color-picker.test.cjs`（验证 `ColorRender` 的 `Popover` 绑定 `getUdpReportTablePopupContainer`）
+- **具体改法**：
+  1. 从 `../../../../../../../../styleHost` 引入 `getUdpReportTablePopupContainer`，给 `ColorRender`（L52）的 `<Popover>` 传入 `getPopupContainer={getUdpReportTablePopupContainer}`，使弹层挂载在 `.udp-report-table` 作用域内，恢复 `.color-table td .color-item`（`20px × 20px`）样式与点击。
+  2. **可选顺带项（请拍板）**：`colorPicker/index.tsx` 已导出 `bgClassSuffixToPickerValue` / `pickerValueToBgClassSuffix`；确认是否同时在 `styleRender.tsx` 中为 `color` 传入 `noFillValue="#ffffff00"` 并为 `bg` 对齐 `6.5.2-dev` 提交 `3fc57087` 的透明值转换，消除选「无填充」时出现 `#transparent` 的显示瑕疵。
+- **回归验证步骤**：
+  1. 在 `ng-design` 子工作树构建 `@newgrand/udp-report-table` 并跑包内单测 + `tsc --noEmit`。
+  2. 在 `report-web` 工作树启动 `LOCAL_REPORT_TABLE=1 npm run dev`（独立端口如 `8473`，通过本地 `ngproxy` 指向 `192.168.8.192:30072`）。
+  3. 用 Antigravity `hydrogen` 模型驱动 `ego-browser` 打开报表设计页 → 交互 → 单元格条件属性 → 设置 → 添加「颜色」与「背景」→ 点击取色器确认色块网格（20×20）完整可见、点击任意颜色后按钮色块与色值正确回显，保存修复后截图 `B-261204-000080-fix-after.png`。
 
 ---
 
@@ -146,9 +156,21 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 - **分支 / Commit**：无（`report-web` 未改动）。
 - **回归验证**：待修复后在 `report-web` 使用 `LOCAL_REPORT_TABLE=1` + Antigravity `hydrogen` 模型驱动 `ego-browser` 回归（`report-web` 7.0 的 `umi.css` 同样带有全局 `.selected`，可直接复现与验收）。
 
-### 待人工确认项
+### 待人工确认项（修复方案草稿）
 
-- 无额外歧义，等待 owner 确认 B 方案与 `ng-design` 基线分支后实施。
+- **方案决策**：确认采纳 B 方案及 `ng-design` 基线分支。
+- **改动文件**（`ng-design`）：
+  1. `packages/@newgrand/udp-report-table/src/design/TableDesign/components/customTable/menu/contextMenu.ts`（L488–L495）
+  2. `packages/@newgrand/udp-report-table/src/design/TableDesign/components/customTable/cus-theme.less`（L356–L361、L388–L391）
+  3. 补充静态/样式回归单测，确保 `force_page_break` 不再输出 `span.selected` 且 `cus-theme.less` 对 `span.selected` 有背景透明兜底。
+- **具体改法**：
+  1. 同步 `report-web` `6.5.2-dev` 提交 `6034b003`：将 `contextMenu.ts` 中 `force_page_break` 勾选标记改为 `<span class="htForcePageBreakSelected">✓</span>`。
+  2. 在 `cus-theme.less` 中新增 `div span.htForcePageBreakSelected { position: absolute; left: 4px; right: auto; margin-top: -2px; }`（RTL 同步 `right: 4px; left: auto;`）。
+  3. 同时对 `.htContextMenu table tbody tr td div span.selected` 显式追加 `right: auto; background-color: transparent; color: inherit;`，彻底兜底 Handsontable 其它内置勾选项被宿主全局 `.selected` 污染的风险。
+- **回归验证步骤**：
+  1. `ng-design` 子工作树构建与单测通过。
+  2. `report-web` 启动 `LOCAL_REPORT_TABLE=1 npm run dev`（注意 `report-web` 7.0 的 `umi.css` 同样带有全局 `.selected { background-color: var(--primary-color); color: #fff }`，可直接复现同款冲突）。
+  3. 用 Antigravity `hydrogen` 模型驱动 `ego-browser` 打开报表设计页 → 选中数据行右键点击「强制分页（打印时）」→ 再次右键检查菜单项显示 `✓ 强制分页（打印时）` 无蓝条遮挡 → 点击取消强制分页确认红色分页虚线消失，保存 `B-261204-000069-fix-after.png`。
 
 ---
 
@@ -156,7 +178,7 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 
 - **简述**：【7.0】集团报表表样，打印预览没有效果，未请求接口
 - **原归属推测**：`report-web`（`jinxu/ljx-7.0 / 6.5.1 / 6.5.2 / 6.5.2-dev`，置信中）
-- **归属修正**：**根因在 `msgfiweb/frc` 宿主未订阅 `previewReportSchema-${reportId}` 预览事件（置信高，已复现验证）；若需组件层支持回调或内置预览能力，另涉及 `ng-design`（`@newgrand/udp-report-table`）**
+- **归属修正**：**根因在 `msgfiweb/frc` 宿主未订阅 `previewReportSchema-${reportId}` 预览事件（置信高，已复现验证）**（owner 决定不在 `@newgrand/udp-report-table` 补兜底，转交 `msgfiweb/frc` 负责人）
 - **复现结论**：**已复现（在 `msgfiweb/frc` 集团报表表样页 100% 复现；对照验证 `report-web` 自身的报表设计页点击「打印预览」可正常跳转「报表预览」）**
 
 ### 复现步骤与现象
@@ -197,15 +219,14 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 
 ### 改动文件 / Commit / 分支
 
-- **改动文件**：暂未修改（`msgfiweb/frc` 不在本地工作区）。
-- **分支 / Commit**：无（`report-web` 未改动）。
-- **回归验证**：待归属方修复后复测。
+- **改动状态**：**转交 `msgfiweb/frc`（owner 决定，不在 `udp-report-table` 补兜底）**
+- **改动文件**：无（`report-web` 与 `ng-design` 均不改动；转交材料见文末 [[#给 msgfiweb/frc 团队的排查与改动说明]]）。
+- **分支 / Commit**：无。
+- **回归验证**：待 `msgfiweb/frc` 负责人接入 `previewReportSchema-${reportId}` 订阅后验收。
 
 ### 待人工确认项
 
-- 需确认 `B-261204-000068` 的产品/架构方案：
-  1. 仅转交 `msgfiweb/frc` 在格式设计页订阅 `previewReportSchema-${reportId}`（或接入 `useReportPrint` / 跳转预览页）；
-  2. 或同时在 `ng-design`（`@newgrand/udp-report-table`）为 `DesignReportTable` 增加 `onPreview` / `onPrintPreview` 属性（及/或在 `ribbon_preview` 区分打印预览与数据预览），避免宿主漏订阅导致静默无响应。
+- 无（owner 已拍板：不在 `@newgrand/udp-report-table` 补兜底，仅记录归属 `msgfiweb/frc` 并转交 `msgfiweb/frc` 负责人处理）。
 
 ---
 
@@ -270,13 +291,24 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6)
 
 ### 改动文件 / Commit / 分支
 
-- **改动文件**：暂未修改（问题一待 owner 确认是否在 `ng-design` 新建子工作树修复；问题二需转交 `msgfiweb/frc`）。
+- **改动状态**：问题一待 owner 决策（`ng-design`）；**问题二（`msgfiweb/frc` 多条件 `reduce` 逻辑缺陷）仅记录归属 `msgfiweb/frc`，不修**（转交材料见文末 [[#给 msgfiweb/frc 团队的排查与改动说明]]）。
+- **改动文件**：暂未修改。
 - **分支 / Commit**：无（`report-web` 未改动）。
-- **回归验证**：待修复后执行。
+- **回归验证**：问题一待修复后回归；问题二转交 `msgfiweb/frc`。
 
-### 待人工确认项
+### 待人工确认项（问题一修复方案草稿）
 
-- 确认是否将问题二的多条件筛选逻辑 bug 一并反馈给 `msgfiweb/frc` 团队修复（见下文交接说明）。
+- **方案决策**：确认采纳 B 方案及 `ng-design` 基线分支。
+- **改动文件**（`ng-design`）：
+  1. `packages/@newgrand/udp-report-table/src/api/reportTableApi.ts`（L43–L68 `ReportTableHotLike`、L357–L403 `hideRow`/`showRow`/`hideCol`/`showCol`）
+  2. `packages/@newgrand/udp-report-table/tests/report-table-api.test.cjs`
+- **具体改法**：
+  1. 在 `ReportTableHotLike` 补充可选类型 `render?(): void; isDestroyed?: boolean;`。
+  2. 在 `createReportTableApi` 内增加按 `hot` 实例去重的微任务合批重绘调度 `scheduleRender(hot)`（`WeakSet<ReportTableHotLike>` + `queueMicrotask`）：在同步循环中连续调用 N 次 `hideRow` / `showRow` / `hideCol` / `showCol` 时，仅在本轮微任务末尾触发**一次** `hot.render()`（触发前检查 `!hot.isDestroyed`），既彻底解决调用后画面不刷新问题，又避免 N 行循环触发 N 次全量重绘导致的性能回退。
+  3. 在 `tests/report-table-api.test.cjs` 增加单元测试：验证单次 `hideRow`/`showRow`/`hideCol`/`showCol` 自动触发 `hot.render()`、循环隐藏 100 行仅合并触发 1 次 `hot.render()`，以及 `isDestroyed === true` 时安全跳过。
+- **回归验证步骤**：
+  1. 在 `ng-design` 子工作树执行 `node --test packages/@newgrand/udp-report-table/tests/report-table-api.test.cjs` 与完整构建。
+  2. 在 `report-web` 启动 `LOCAL_REPORT_TABLE=1 npm run dev`，用 Antigravity `hydrogen` 模型驱动 `ego-browser` 打开报表设计页，在页面运行时通过 `DesignReportTable` 暴露的 `hideRow`/`showRow` API 批量隐藏多行，验证**无需任何鼠标点击**即可在单帧内自动重绘生效，并记录前后 DOM 行数与截图 `B-261203-000078-fix-after.png`（同时注明完整 `msgfiweb/frc` 端到端需等 `frc` 升级新版 `@newgrand/udp-report-table`）。
 
 ---
 
