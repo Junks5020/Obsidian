@@ -372,6 +372,26 @@ browser_tool: ego-browser v2.2.1 (TaskSpace 6) + Antigravity Gemini 4 Hydrogen (
       conditions.reduce((_, cond) => evalSingle(getCellValue(cond), cond.filterValue, cond.operator), true);
     ```
 - **建议改动点**：
-  1. **修复多条件求值**：改为 `conditions.every((cond) => evalSingle(getCellValue(cond), cond.filterValue, cond.operator))`（或 `acc && evalSingle(...)`），确保多条筛选条件按“且”语义全部生效并短路退出。
-  2. **确认标题行/固定表头处理（建议核查）**：当前循环从 `row = 0` 开始遍历全表，第 1–3 行表头也会被 `C > 6000` 隐藏（实测筛选后仅剩第 4 行，第 1–3 行标题行一并隐藏，是否符合财务表样预期建议产品确认）。
-  3. **渲染卡顿/不刷新问题**：主修复由 `@newgrand/udp-report-table` 在 `reportTableApi.ts` 的 `hideRow`/`showRow` 合并调度 `hot.render()` 完成；`msgfiweb/frc` 升级新版 `@newgrand/udp-report-table` 即可立即生效。
+  1. **改用组件库内置 `applyRowFilter` / `clearRowFilter`（替代宿主自研求值与循环 hideRow）**：`@newgrand/udp-report-table` 已新增行筛选命令式 API（`ng-design` 分支 `feat/udp-report-table-row-filter`，commit `02b5ef0b3`，基线 `origin/ljx-7.0`），内置「且（AND）」语义 `every` 短路求值、数值千分位归一化（非数值不退化为字典序）、批量显隐行与单次微任务合并重绘。**条件持久化仍由宿主负责**；升级新版 `@newgrand/udp-report-table` 后，`msgfiweb/frc` 仅需保留 `FrFilter/getList` 接口读取并将原求值与循环 `hideRow`/`showRow` 替换为如下调用（约 2~3 行）：
+     ```ts
+     const { Data: list = [] } = await request('/msgfi/frc/FrFilter/getList', {
+       method: 'POST',
+       data: { phidReport }
+     });
+     const reportApi = reportRef.current?.reportApi;
+     reportApi?.applyRowFilter(
+       list.map((c) => ({ columnName: c.columnName, operator: c.operator, filterValue: c.filterValue })),
+       {
+         startRow: 3, // 按表样实际标题行数设置，跳过表头避免一并隐藏
+         getCellValue: (row, col) =>
+           reportApi.getCellProp(row, col, 'formatData') ?? reportApi.getCellText(row, col),
+         // 注意：组件内置默认数字枚举（已知 3 -> '>'）需与 frc 后端枚举核对，如有差异用 operatorMap 覆盖
+         operatorMap: {
+           // 3: '>', 4: '<', ...
+         }
+       }
+     );
+     // 清除筛选：reportApi?.clearRowFilter({ startRow: 3 });
+     ```
+  2. **确认标题行/固定表头处理（建议核查）**：当前循环从 `row = 0` 开始遍历全表，第 1–3 行表头也会被 `C > 6000` 隐藏（实测筛选后仅剩第 4 行）；接入 `applyRowFilter` 时传入 `startRow`（如 `startRow: 3`）即可跳过前 N 行标题行，具体表头行数建议与产品确认。
+  3. **渲染卡顿/不刷新问题**：`applyRowFilter` / `clearRowFilter` 内部已做批量 plugin 显隐 + 单次 `scheduleHotRender` 重绘；同时 `hideRow`/`showRow` 亦已由 commit `b4e1f0b59` 合并调度 `hot.render()`。`msgfiweb/frc` 升级新版 `@newgrand/udp-report-table` 即可立即生效。
