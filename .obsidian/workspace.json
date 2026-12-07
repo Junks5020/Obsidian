@@ -11,13 +11,14 @@
             "id": "141916822ee22aa6",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "未命名.base",
-                "viewName": "表格"
+                "file": "report-web/work-items/report-subscribe/self-test-report.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-table",
-              "title": "未命名"
+              "icon": "lucide-file",
+              "title": "self-test-report"
             }
           }
         ]
@@ -200,6 +201,19 @@
   },
   "active": "141916822ee22aa6",
   "lastOpenFiles": [
+    "report-web/work-items/report-subscribe/adr-0001-subscribe-sync-and-log-compat.md",
+    "report-web/work-items/R-260702-000015-print-settings/spec.md",
+    "report-web/00-report-web索引.md",
+    "ng-config-web/research/2026-09-03-收藏页面myFavorite多语言key清单.md",
+    "ng-config-web/research/2026-09-01-文件预览FilePreview多语言key清单.md",
+    "ng-config-web/research/2026-09-01-附件数据迁移Datamigration多语言key清单.md",
+    "ng-config-web/research/2026-09-01-附件存储配置Databaseinitconfig多语言key清单.md",
+    "ng-config-web/research/2026-08-14-附件多语言key清单.md",
+    "ng-config-web/research/2026-08-14-附件多语言key后端登记表.md",
+    "ng-config-web/ng-config-web-Agent工作流配置.md",
+    "ng-config-web/ng-config-web-术语表.md",
+    "ng-config-web/00-ng-config-web索引.md",
+    "未命名.base",
     "attachments/2026-11-30/B-261127-000066-缺陷截图.jpg",
     "raw/NotePadTemplateMarketFE-项目亮点.md",
     "raw/NotePadQuestionBankFE-项目亮点.md",
@@ -208,7 +222,6 @@
     "report-web多语言.md",
     "ai-workflow/如何使用各个等级的模型.md",
     "Pasted image 20260701093209.png",
-    "未命名.base",
     "Pasted image 20260701093053.png",
     "专业考题.md",
     "未命名.md",
@@ -218,20 +231,9 @@
     "plan/刘金旭-7.0需求项目规划.md",
     "Excalidraw/Drawing 2026-07-01 09.33.51.excalidraw.md",
     "deepseek-harness/00-deepseek-harness索引.md",
-    "Excalidraw/Drawing 2026-06-30 17.06.15.excalidraw.md",
-    "Excalidraw/Drawing 2026-03-17 19.03.45.excalidraw.md",
-    "问题/i6s缺陷监控/修复记录-2026-12-07-report-web.md",
     "attachments/2026-12-07/B-261203-000078-fix-after.png",
     "attachments/2026-12-07/B-261204-000069-fix-after.png",
     "attachments/2026-12-07/B-261204-000080-fix-after.png",
-    "report-web/work-items/report-subscribe/spec.md",
-    "report-web/00-report-web索引.md",
-    "xzd/DataSetManager-中文清单.md",
-    "工作清单/1103.md",
-    "工作清单/9.15.md",
-    "报表多语言/QC_Report_SimpleReportDesign.md",
-    "报表多语言/PrintSetV2.md",
-    "报表多语言/QC_Report_DatasetManagement.md",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204958_13073.json",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204857_77173.json",
     "xzd/版本管理/部署记录/清单/20261103-2022-6.3SP2-test-react-only-accountno-debug.json",
