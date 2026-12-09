@@ -1,15 +1,21 @@
 ---
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # report-web 索引
 
+- [[report-web-Agent工作流配置]]：工程过程文档归档约定与工作项落点说明。
+
 ## 领域
 
-- [[report-web-术语表]]：报表订阅、参数映射、共享条件、动态日期、接收方、执行记录、推送明细、命名片段、订阅结果、报表结果、系统内置与复制引入、大数据分片加载。
+- [[report-web-术语表]]：报表订阅、参数映射、共享条件、动态日期、接收方、执行记录、推送明细、命名片段、订阅结果、报表结果、系统内置与复制引入、大数据分片加载、报表设计与条件属性（单元格选区、混合值、批量修改、当前值、字段左值）。
 - [[report-web-术语表-打印]]：有模板打印、无模板打印、打印设置、个人打印设置、默认打印设置和列宽行高格式。
 
 ## 工作项
+
+- [[report-web/work-items/R-261124-000024-attach-link-query-memory/spec|R-261124-000024 报表链接支持附件类型、下拉默认值与查询条件记忆]]：单元格附件链接（字段附件/单据附件）、下拉值配置「默认」列与预览页查询条件记忆。
+
+- [[report-web/work-items/R-261111-000002-condition-left-value/adr-0001-condition-left-value-compatibility|R-261111-000002 条件属性字段左值兼容 ADR]]：沿用 `type: "current_value"` 与 `type: "1"` + `fieldId` 契约并保持历史数据兼容。
 
 - [[report-web/work-items/report-subscribe/spec|新报表支持报表订阅]]：报表列表入口、订阅列表抽屉、四步订阅配置向导（计算计划/计算参数/结果命名/推送对象）与运行日志抽屉（含 [[report-web/work-items/report-subscribe/adr-0001-subscribe-sync-and-log-compat|ADR]]、[[report-web/work-items/report-subscribe/self-test-report|浏览器自测验收报告]]）。
 
