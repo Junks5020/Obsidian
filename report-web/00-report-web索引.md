@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # report-web 索引
@@ -23,9 +23,13 @@ updated: 2026-12-07
 
 - [[report-web/work-items/R-260721-000027-sample-report-import/spec|R-260721-000027 报表支持引入样表]]：系统内置分类/报表/数据集锁定、分类过滤、数据集复制与报表同步复制数据集。
 
+- [[report-web/work-items/my-reports/spec|我的报表]]：PC 五类报表目录、Mock 清单/结果交互与本地持久化范围。
+
 - [[report-web/work-items/report-result-save-view/spec|R-261120-000005 报表结果保存与查看]]：报表查看页入口、本人结果清单与工作流操作。
 
 - [[report-web/work-items/R-260702-000015-print-settings/spec|R-260702-000015 打印设置支持自定义设置]]：仅打印预览页；保存/恢复、userConfigFlag 标识及竞态修复已完成，本地测试与构建通过，待真实后端联调。
+
+- [[report-web/work-items/newgrand-frontend-patterns/spec|Newgrand 前端附件与报表编码规范]]：移动附件、Web 附件和 report-web 的页面样例、接口契约及验收入口；配套 [[report-web/work-items/newgrand-frontend-patterns/SKILL|newgrand-frontend skill]]。
 
 ## 需求来源
 
