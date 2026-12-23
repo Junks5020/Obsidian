@@ -15,7 +15,10 @@
               "state": {
                 "file": "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "智能报表-Skydive测试用例"
