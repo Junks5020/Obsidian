@@ -11,10 +11,14 @@
             "id": "a457635b06b0ea56",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "智能报表-Skydive测试用例"
             }
           }
         ]
@@ -76,7 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315.1000061035156
+    "width": 200
   },
   "right": {
     "id": "11061a1d35e8f07c",
