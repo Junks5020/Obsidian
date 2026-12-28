@@ -2,7 +2,7 @@
 tags:
   - report-table
   - ADR
-status: accepted
+status: superseded by ADR-0013
 date: 2026-08-18
 ---
 
@@ -18,7 +18,7 @@ date: 2026-08-18
 
 独立 `pdfmake` 示例曾作为第一阶段接入参考交付，但因其不进入运行时和发布包、无仓库内消费者且仅提供极简排版示范，现已从代码库移除。组件职责收敛为提供打印数据类型、校验/序列化能力和消费边界说明；本 ADR 中关于 `pdfmake` 由业务应用消费、组件不负责排版与打印流程的约束保持不变。详见 [[report-table-打印示例删除决策-20260825]]。
 
-相关：[[report-table-同步术语表]] · [[research/2026-08-18-硕正报表第一阶段对接范围]] · [[report-table-ADR-0006-第一阶段采用最小兼容API集]] · [[00-版本总览]]
+相关：[[report-table-同步术语表]] · [[research/2026-08-18-硕正报表第一阶段对接范围]] · [[report-table-ADR-0006-第一阶段采用最小兼容API集]] · [[report-table-ADR-0013-组件库内置打印引擎与预览直打模式]] · [[00-版本总览]]
 
 ## Considered Options
 

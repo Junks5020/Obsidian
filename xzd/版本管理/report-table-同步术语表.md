@@ -3,14 +3,14 @@ tags:
   - report-table
   - 术语表
   - 领域模型
-updated: 2026-11-18
+updated: 2026-12-26
 ---
 
 # udp-report-table 术语表
 
 基于 Handsontable 封装的报表组件包（7.0），由 report-web 的报表组件抽离而来，与上游保持功能型同步。
 
-相关：[[report-table-6.5.2-7.0-功能同步计划]] · [[report-table-文档同步计划-20260813]] · [[report-table-第二阶段打印API规划-20260819]] · [[report-table-ADR-0001-跟随上游功能型同步]] · [[report-table-ADR-0002-报表字体字段兼容双写]] · [[report-table-ADR-0003-字体清单与静态资源契约]] · [[report-table-ADR-0004-第一阶段复用现有服务适配层]] · [[report-table-ADR-0010-样式边界与自动加载]] · [[report-table-ADR-0011-报表设计流程宿主执行器接管]] · [[report-table-ADR-0012-逐接口配置与流程执行器并存]] · [[work-items/report-table-api-config/spec|接口可配置化需求基线]] · [[work-items/report-design-api-executor/spec]] · [[research/2026-08-18-硕正报表第一阶段对接范围]] · [[work-items/report-table-phase1/spec]] · [[work-items/report-font-integration/spec]] · [[work-items/report-table-style-boundary/spec]] · [[work-items/report-table-sync-20260902/spec]]
+相关：[[report-table-6.5.2-7.0-功能同步计划]] · [[report-table-文档同步计划-20260813]] · [[report-table-第二阶段打印API规划-20260819]] · [[report-table-ADR-0001-跟随上游功能型同步]] · [[report-table-ADR-0002-报表字体字段兼容双写]] · [[report-table-ADR-0003-字体清单与静态资源契约]] · [[report-table-ADR-0004-第一阶段复用现有服务适配层]] · [[report-table-ADR-0010-样式边界与自动加载]] · [[report-table-ADR-0011-报表设计流程宿主执行器接管]] · [[report-table-ADR-0012-逐接口配置与流程执行器并存]] · [[report-table-ADR-0013-组件库内置打印引擎与预览直打模式]] · [[work-items/report-table-builtin-print-and-direct-preview/spec|内置打印与预览直打规格]] · [[work-items/report-table-api-config/spec|接口可配置化需求基线]] · [[work-items/report-design-api-executor/spec]] · [[research/2026-08-18-硕正报表第一阶段对接范围]] · [[work-items/report-table-phase1/spec]] · [[work-items/report-font-integration/spec]] · [[work-items/report-table-style-boundary/spec]] · [[work-items/report-table-sync-20260902/spec]]
 
 ## Language
 
@@ -46,13 +46,25 @@ _Avoid_: 全局报表样式、页面级报表主题
 财税计算针对当时的单元格内容给出的只读展示结果。原值修改后，旧结果不再代表该格当前内容。
 
 **打印数据交付 (Print Data Delivery)**:
-组件输出供业务应用消费的打印数据、模板标识和业务主键，并提供使用方式；组件不负责具体 PDF 排版、浏览器打印或打印机适配。
+第一阶段面向单据套打的数据契约边界：组件输出供业务应用消费的打印数据、模板标识和业务主键。该契约在引入组件内打印引擎后仍保持兼容。
 
 **默认 pdfmake 消费 (Default pdfmake Consumer)**:
 第一阶段推荐业务应用使用 `pdfmake` 将组件打印数据组装为 `documentDefinition` 并生成 PDF；该推荐不限制业务应用选择其他打印方案。
 
-**打印引擎无关 (Print-Engine Agnostic)**:
-组件库不依赖或内置具体 PDF/打印引擎，提供可被不同消费方转换的数据契约和使用方式。
+**打印引擎无关 (Print-Engine Agnostic)**（历史边界，已被组件内打印引擎演进取代）:
+第一阶段曾约定组件库不内置具体 PDF 或浏览器打印流程；自组件内打印引擎引入后，组件库直接承载表格打印与 PDF 导出能力，不再保持引擎无关。
+
+**组件内打印引擎 (Built-in Print Engine)**:
+报表组件库内置的表格转 PDF、浏览器打印与 PDF 导出能力，覆盖分页、打印设置、按宽自动适配、水印、浮动图片与报表字体准备，供宿主预览页与外部业务应用共用。
+_Avoid_: 宿主打印模块、打印插件
+
+**宿主预览 (Host Preview)**:
+设计器的默认预览模式：组件库不承载独立预览页，点击预览入口时向宿主派发预览数据或打开宿主提供的预览页面。
+_Avoid_: 组件内预览、直接预览
+
+**预览直打 (Preview Direct Print)**:
+设计器面向无预览页宿主按需开启的预览模式：点击预览入口时直接以当前画布所见内容生成 PDF 并调起浏览器打印对话框，不等同于打印模板中「打开预览页后自动拉起打印」的配置。
+_Avoid_: 直接预览、自动打印、directPreviewStatus
 
 **现有打印数据结构 (Existing Print Data Shape)**:
 第一阶段沿用 `formdata + Grids` 作为单据和表格打印输入；新打印引擎通过显式转换消费，不直接改变该输入契约。
@@ -117,3 +129,19 @@ _Avoid_: apiTransform、拦截器、URL 替换
 **平台信封 (Platform Envelope)**:
 报表设计流程结果判定所依赖的统一响应结构（`Code`/`Msg`/`Data`）；`Code` 为 200 视为成功，`Data` 承载对应流程的结果数据。
 _Avoid_: 原始响应、后端返回值
+
+**数据集面板 (DataSet Panel)**:
+设计器左侧用于展示、检索与管理报表数据集及字段的侧栏区域。
+_Avoid_: 左侧栏、左侧操作栏
+
+**属性面板 (Property Panel)**:
+设计器右侧用于查看与配置当前选中单元格或选区属性的侧栏区域。
+_Avoid_: 右侧栏、右侧操作栏
+
+**简约工具栏 (Simple Toolbar)**:
+设计器中以单行紧凑图标呈现的表格编辑工具栏形态，导入导出入口保留在顶部标题栏。
+_Avoid_: 精简栏、旧版工具栏
+
+**Ribbon 工具栏 (Ribbon Toolbar)**:
+设计器中按「开始 / 编辑 / 插入」分标签展示的表格编辑工具栏形态，导入导出入口内置于「开始」标签。
+_Avoid_: 完整工具栏、多行工具栏

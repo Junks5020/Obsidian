@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-11
+updated: 2026-12-26
 ---
 
 # report-web 索引
@@ -12,6 +12,8 @@ updated: 2026-12-11
 - [[report-web-术语表-打印]]：有模板打印、无模板打印、打印设置、个人打印设置、默认打印设置和列宽行高格式。
 
 ## 工作项
+
+- [[xzd/版本管理/work-items/report-table-builtin-print-and-direct-preview/spec|udp-report-table 内置打印引擎与设计器预览直打（双仓收口，本地已实现待验收）]]：已将 `report-web` 的 `src/components/report/print/` 引擎收口至 `@newgrand/udp-report-table`（`report-web` 保留 `songtiFallback.ts` + `songti.json` 兼容注入，不动 `printSetting/` 弹窗），297 项架构测试与 `UMI_ENV=local LOCAL_REPORT_TABLE=1 npm run build` 通过；详见 [[xzd/版本管理/report-table-ADR-0013-组件库内置打印引擎与预览直打模式|ADR-0013]]。
 
 - [[report-web/work-items/R-261124-000024-attach-link-query-memory/spec|R-261124-000024 报表链接支持附件类型、下拉默认值与查询条件记忆]]：单元格附件链接（字段附件/单据附件）、下拉值配置「默认」列与预览页查询条件记忆。
 
