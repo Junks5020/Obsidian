@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
+                "file": "缺陷管理/B-261223-000038.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "智能报表-Skydive测试用例"
+              "title": "B-261223-000038"
             }
           }
         ]
@@ -204,6 +204,17 @@
   },
   "active": "a457635b06b0ea56",
   "lastOpenFiles": [
+    "B-261223-000038.png",
+    "缺陷管理/B-261224-000024.md",
+    "缺陷管理/B-261223-000038.md",
+    "缺陷管理/B-261224-000047.md",
+    "缺陷管理/B-261224-000048.md",
+    "B-261224-000048.png",
+    "缺陷管理/B-261224-000050.md",
+    "B-261224-000050.png",
+    "缺陷管理/B-261224-000056.md",
+    "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
+    "缺陷管理",
     "xzd/版本管理/变更记录/FEATURE-20261210-001-attachment-multi-image-preview.md",
     "report-web/work-items/report-subscribe/self-test-report.md",
     "report-web/work-items/report-subscribe/adr-0001-subscribe-sync-and-log-compat.md",
@@ -224,16 +235,8 @@
     "raw/NotePadQuestionBankFE-项目亮点.md",
     "raw/GSD手册.md",
     "raw/google广告接入流程.md",
-    "report-web多语言.md",
-    "ai-workflow/如何使用各个等级的模型.md",
     "Pasted image 20260701093209.png",
     "Pasted image 20260701093053.png",
-    "专业考题.md",
-    "未命名.md",
-    "考试题目.md",
-    "plan/R-260601-000015-报表优化需求与开发计划.md",
-    "plan/数据集树字段节点展示字段编码-开发计划.md",
-    "plan/刘金旭-7.0需求项目规划.md",
     "attachments/2026-12-07/B-261203-000078-fix-after.png",
     "attachments/2026-12-07/B-261204-000069-fix-after.png",
     "attachments/2026-12-07/B-261204-000080-fix-after.png",
@@ -245,7 +248,6 @@
     "xzd/版本管理/部署记录/清单/20261103-1610-6.3SP2-test-react-only.json",
     "xzd/版本管理/work-items/report-selection-range-api/issues",
     "xzd/版本管理/work-items/report-selection-range-api",
-    "xzd/版本管理/work-items/report-design-current-value-load/issues",
     "未命名.canvas",
     "未命名 1.canvas",
     "s.canvas",
