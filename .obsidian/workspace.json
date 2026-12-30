@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "xzd/版本管理/测试流程/附件按钮权限配置.md",
+                "file": "缺陷管理/B-261229-000139.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "附件按钮权限配置"
+              "title": "B-261229-000139"
             }
           }
         ]
@@ -204,9 +204,14 @@
   },
   "active": "471971ee1dae6833",
   "lastOpenFiles": [
+    "缺陷管理/B-261229-000137.md",
+    "缺陷管理/B-261229-000139.md",
+    "缺陷管理/B-261224-000056.md",
+    "B-261229-000137.png",
+    "B-261229-000139.png",
     "xzd/版本管理/测试流程/附件按钮权限配置-执行记录-20261228.md",
-    "缺陷管理/B-261224-000047.md",
     "xzd/版本管理/测试流程/附件按钮权限配置.md",
+    "缺陷管理/B-261224-000047.md",
     "xzd/版本管理/测试流程/assets/04-选项设置-送审及审批后允许的附件操作.png",
     "xzd/版本管理/测试流程/assets/03-操作员授权-附件功能权限.png",
     "xzd/版本管理/测试流程/assets/02-流程模型设计器-表单配置-列附件字段属性.png",
@@ -220,7 +225,6 @@
     "B-261224-000048.png",
     "缺陷管理/B-261224-000050.md",
     "B-261224-000050.png",
-    "缺陷管理/B-261224-000056.md",
     "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
     "缺陷管理",
     "xzd/版本管理/变更记录/FEATURE-20261210-001-attachment-multi-image-preview.md",
@@ -239,11 +243,6 @@
     "ng-config-web/00-ng-config-web索引.md",
     "未命名.base",
     "attachments/2026-11-30/B-261127-000066-缺陷截图.jpg",
-    "raw/NotePadTemplateMarketFE-项目亮点.md",
-    "raw/NotePadQuestionBankFE-项目亮点.md",
-    "raw/GSD手册.md",
-    "Pasted image 20260701093209.png",
-    "Pasted image 20260701093053.png",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204958_13073.json",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204857_77173.json",
     "xzd/版本管理/部署记录/清单/20261103-2022-6.3SP2-test-react-only-accountno-debug.json",
