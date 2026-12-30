@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "工单整理-2026-12-30/未处理/202612290050 - 打印2.0 PDF格式与预览不一致.md",
+                "file": "工单整理-2026-12-30/未处理/202612020042 - 自定义单据附件偶发不显示.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "202612290050 - 打印2.0 PDF格式与预览不一致"
+              "title": "202612020042 - 自定义单据附件偶发不显示"
             }
           }
         ],
@@ -222,9 +222,15 @@
   },
   "active": "2e760a11f93aaab7",
   "lastOpenFiles": [
-    "工单整理-2026-12-30/工单整理说明.md",
+    "Pasted image 20261230110808.png",
+    "工单整理-2026-12-30/图片/202612020042-2.png",
+    "工单整理-2026-12-30/图片/202612290050-1.png",
     "工单整理-2026-12-30/未处理/202612020042 - 自定义单据附件偶发不显示.md",
+    "工单整理-2026-12-30/图片",
+    "工单整理-2026-12-30/图片/202612020042-1.png",
     "工单整理-2026-12-30/未处理/202612290050 - 打印2.0 PDF格式与预览不一致.md",
+    "工单整理-2026-12-30/图片/202612290050-2.png",
+    "工单整理-2026-12-30/工单整理说明.md",
     "xzd/版本管理/work-items/report-table-builtin-print-and-direct-preview/报表设计器面板显隐与打印预览接入指南.md",
     "工单整理-2026-12-30/已完成",
     "工单整理-2026-12-30/测试中",
@@ -249,10 +255,7 @@
     "缺陷管理/B-261224-000048.md",
     "缺陷管理/B-261224-000024.md",
     "缺陷管理/B-261223-000038.md",
-    "B-261223-000038.png",
-    "B-261224-000048.png",
     "缺陷管理/B-261224-000050.md",
-    "B-261224-000050.png",
     "file:/Users/jinxu/Downloads/outputs/Skydive-report-20261223-weZlRW/智能报表-Skydive测试用例.md",
     "缺陷管理",
     "xzd/版本管理/变更记录/FEATURE-20261210-001-attachment-multi-image-preview.md",
@@ -263,11 +266,8 @@
     "ng-config-web/research/2026-09-01-文件预览FilePreview多语言key清单.md",
     "ng-config-web/research/2026-09-01-附件数据迁移Datamigration多语言key清单.md",
     "ng-config-web/research/2026-09-01-附件存储配置Databaseinitconfig多语言key清单.md",
-    "ng-config-web/research/2026-08-14-附件多语言key清单.md",
     "未命名.base",
-    "attachments/2026-11-30/B-261127-000066-缺陷截图.jpg",
     "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204958_13073.json",
-    "xzd/版本管理/部署记录/清单/6_5_1-test_20261103-204857_77173.json",
     "未命名.canvas",
     "未命名 1.canvas",
     "s.canvas"
